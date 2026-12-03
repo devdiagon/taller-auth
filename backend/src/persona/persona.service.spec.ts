@@ -119,7 +119,7 @@ describe('PersonaService', () => {
     const resultado = await service.findOne(persona.idPersona);
 
     // ASSERT
-    expect(repo.findOneBy).toHaveBeenCalledWith({ idPersona: persona.idPersona });
+    expect(repo.findOneBy).toHaveBeenCalledWith({ idPersona: persona.correo });
     expect(resultado).toEqual(persona);
   });
 
