@@ -68,7 +68,7 @@ describe('PersonaService', () => {
 
   it('C02: rechaza la creación cuando faltan datos obligatorios', async () => {
     // ARRANGE
-    const { idPersona, nombres, ...datos } = ejemplo();
+    const { ...datos } = ejemplo();
     const dto = { ...datos, telefono: datos.telefono ?? undefined } as CreatePersonaDto;
     const incompleta = { ...datos } as Persona;
     const error = { code: '23502' };
