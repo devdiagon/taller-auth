@@ -24,6 +24,7 @@ describe('RolService', () => {
   });
 
   beforeEach(async () => {
+    jest.clearAllMocks();
     repo = {
       create: jest.fn(),
       save: jest.fn(),

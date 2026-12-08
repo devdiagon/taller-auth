@@ -24,7 +24,7 @@ export class RolService {
 
   async findOne(id: string) {
     const rol = await this.repo.findOneBy({ idRol: id });
-    if (!rol) throw new NotFoundException(`Rol no encontrado`);
+    if (!rol) throw new NotFoundException(`Rol ${id} no encontrado`);
     return rol;
   }
 
