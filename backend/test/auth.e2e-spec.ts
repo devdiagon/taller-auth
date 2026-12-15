@@ -20,8 +20,8 @@ describe('Lab04: integración + HTTP + PostgreSQL de pruebas', () => {
   let accessToken = '';
 
   beforeAll(async () => {
-    if (process.env.DB_NAME !== 'biblioteca_test') {
-      throw new Error('Protección: ejecutar SOLO contra DB_NAME=biblioteca_test');
+    if (process.env.DB_NAME !== 'biblioteca_test_db') {
+      throw new Error('Protección: ejecutar SOLO contra DB_NAME=biblioteca_test_db');
     }
     // Importación diferida: primero se confirma el nombre de BD de pruebas.
     const { AppModule } = await import('../src/app.module');
