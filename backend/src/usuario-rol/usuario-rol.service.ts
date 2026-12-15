@@ -36,7 +36,7 @@ export class UsuarioRolService {
   async update(id: string, dto: UpdateUsuarioRolDto) {
     const item = await this.findOne(id);
     // Se descartan las relaciones cargadas para que TypeORM use los ids actualizados.
-    const { usuario: _usuario, rol: _rol, ...base } = item;
+    const { ...base } = item;
     try {
       await this.repo.save(Object.assign(base, dto));
     } catch (e) {

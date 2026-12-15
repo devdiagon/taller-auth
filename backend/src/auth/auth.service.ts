@@ -144,7 +144,7 @@ export class AuthService {
     const access_token = await this.jwt.signAsync({
       sub: usuario.id_usuario, username: usuario.username,
     });
-    return { access_token, token_type: 'Bearer' };
+    return { access_token, token_type: 'Bearer', expires_in: 1800 };
   }
 
   async listarUsuarios() {
