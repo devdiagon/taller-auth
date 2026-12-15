@@ -1,3 +1,4 @@
+﻿import { AuthModule } from './auth/auth.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -13,7 +14,7 @@ import { UsuarioRol } from './usuario-rol/entities/usuario-rol.entity';
 import { UsuarioRolModule } from './usuario-rol/usuario-rol.module';
 
 @Module({
-  imports: [
+  imports: [AuthModule, 
     ConfigModule.forRoot({ isGlobal: true, envFilePath: ['.env', '../.env'] }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
@@ -25,6 +26,7 @@ import { UsuarioRolModule } from './usuario-rol/usuario-rol.module';
         password: config.get<string>('DB_PASSWORD') ?? config.get<string>('POSTGRES_PASSWORD'),
         database: config.get<string>('DB_NAME', 'biblioteca_db'),
         entities: [Persona, Usuario, Rol, UsuarioRol],
+        autoLoadEntities: true,
         synchronize: false,
       }),
     }),
@@ -37,3 +39,4 @@ import { UsuarioRolModule } from './usuario-rol/usuario-rol.module';
   providers: [AppService],
 })
 export class AppModule {}
+
